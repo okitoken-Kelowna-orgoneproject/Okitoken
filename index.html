@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OKI Token | Orgone Kelowna Initiative</title>
+    <meta name="description" content="Open-source orgone technology 20X stronger. Restoring salmon, cleaning lakes, remediating 5G and atmospheric pollution in Kelowna and beyond.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- TikTok Embed -->
+    <script async src="https://www.tiktok.com/embed.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        'oki-cyan': '#00D9FF',
+                        'oki-teal': '#00B8A9',
+                        'oki-green': '#7AE582',
+                        'oki-dark': '#0A0F0C',
+                        'oki-gray': '#1A1F1C',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(0, 217, 255, 0.3)' },
+                            '100%': { boxShadow: '0 0 40px rgba(0, 217, 255, 0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #0A0F0C;
+            color: #E0E0E0;
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #00D9FF 0%, #00B8A9 50%, #7AE582 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-panel {
+            background: rgba(26, 31, 28, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 217, 255, 0.1);
+        }
+        
+        .organic-shape {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        }
+        
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(0, 217, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .hexagon {
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+        
+        .metric-card {
+            transition: all 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(90deg, #00D9FF, #7AE582);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .token-glow {
+            animation: tokenPulse 3s infinite;
+        }
+        
+        @keyframes tokenPulse {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(0, 217, 255, 0.4)); }
+            50% { filter: drop-shadow(0 0 40px rgba(0, 217, 255, 0.8)); }
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-panel border-b border-oki-cyan/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-oki-cyan to-oki-green flex items-center justify-center">
+                        <i data-lucide="hexagon" class="w-6 h-6 text-oki-dark"></i>
+                    </div>
+                    <span class="font-display font-bold text-2xl tracking-tight text-white">OKI<span class="text-oki-cyan">Token</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#impact" class="nav-link text-gray-300 hover:text-white transition">Impact</a>
+                    <a href="#projects" class="nav-link text-gray-300 hover:text-white transition">Projects</a>
+                    <a href="#token" class="nav-link text-gray-300 hover:text-white transition">Token</a>
+                    <a href="#science" class="nav-link text-gray-300 hover:text-white transition">Science</a>
+                    <a href="#community" class="nav-link text-gray-300 hover:text-white transition">Community</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="https://tiktok.com/@yourhandle" target="_blank" class="text-gray-400 hover:text-oki-cyan transition">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    </a>
+                    <button class="bg-gradient-to-r from-oki-cyan to-oki-teal text-oki-dark font-bold px-6 py-2 rounded-full hover:shadow-lg hover:shadow-oki-cyan/30 transition transform hover:scale-105">
+                        Get OKI
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden grid-pattern pt-20">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-oki-cyan/10 rounded-full blur-3xl animate-pulse-slow"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-oki-green/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-oki-cyan/5 rounded-full"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-oki-teal/10 rounded-full"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center space-x-2 glass-panel px-4 py-2 rounded-full mb-8 border border-oki-cyan/20">
+                <span class="w-2 h-2 bg-oki-green rounded-full animate-pulse"></span>
+                <span class="text-sm text-oki-cyan font-medium">Live from Kelowna, BC</span>
+            </div>
+            
+            <h1 class="font-display font-bold text-5xl md:text-7xl lg:text-8xl leading-tight mb-6">
+                <span class="block text-white">Restoring</span>
+                <span class="gradient-text">Nature's Balance</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
+                20X stronger orgone technology. Proven results: salmon returning to 7 creeks, 
+                5G remediation across Kelowna, atmospheric restoration. Now open-source for global impact.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                <button class="group bg-gradient-to-r from-oki-cyan to-oki-teal text-oki-dark font-bold text-lg px-8 py-4 rounded-full hover:shadow-xl hover:shadow-oki-cyan/40 transition transform hover:scale-105 flex items-center space-x-2">
+                    <span>Explore the Mission</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition"></i>
+                </button>
+                <button class="glass-panel text-white font-medium text-lg px-8 py-4 rounded-full hover:bg-oki-cyan/10 transition border border-oki-cyan/30 flex items-center space-x-2">
+                    <i data-lucide="play-circle" class="w-5 h-5"></i>
+                    <span>Watch Documentary</span>
+                </button>
+            </div>
+
+            <!-- Live Metrics -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                <div class="glass-panel p-6 rounded-2xl border border-oki-cyan/10">
+                    <div class="text-3xl font-display font-bold text-oki-cyan mb-1">7</div>
+                    <div class="text-sm text-gray-400">Creeks Restored</div>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl border border-oki-cyan/10">
+                    <div class="text-3xl font-display font-bold text-oki-green mb-1">20X</div>
+                    <div class="text-sm text-gray-400">Strength Increase</div>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl border border-oki-cyan/10">
+                    <div class="text-3xl font-display font-bold text-oki-teal mb-1">12+</div>
+                    <div class="text-sm text-gray-400">Cell Towers Treated</div>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl border border-oki-cyan/10">
+                    <div class="text-3xl font-display font-bold text-white mb-1">3</div>
+                    <div class="text-sm text-gray-400">Chembusters Active</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-oki-cyan"></i>
+        </div>
+    </section>
+
+    <!-- Impact Gallery / TikTok Section -->
+    <section id="impact" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display font-bold text-4xl md:text-5xl text-white mb-4">Documented Impact</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Real-time documentation of restoration work across Kelowna. 
+                    Follow the journey on TikTok.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- TikTok Embed 1 -->
+                <div class="glass-panel rounded-2xl overflow-hidden border border-oki-cyan/10 scroll-reveal">
+                    <div class="p-4 border-b border-oki-cyan/10 flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="video" class="w-5 h-5 text-oki-cyan"></i>
+                            <span class="font-medium text-white">Creek Restoration</span>
+                        </div>
+                        <span class="text-xs text-gray-500">TikTok Live</span>
+                    </div>
+                    <div class="aspect-[9/16] bg-oki-gray flex items-center justify-center relative overflow-hidden">
+                        <blockquote class="tiktok-embed w-full h-full" cite="https://www.tiktok.com/@yourhandle/video/1234567890" data-video-id="1234567890">
+                            <section>Loading TikTok...</section>
+                        </blockquote>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm text-gray-400">Salmon returning to previously dead creeks. Scientists said it was impossible.</p>
+                    </div>
+                </div>
+
+                <!-- TikTok Embed 2 -->
+                <div class="glass-panel rounded-2xl overflow-hidden border border-oki-cyan/10 scroll-reveal" style="transition-delay: 0.1s;">
+                    <div class="p-4 border-b border-oki-cyan/10 flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="tower-control" class="w-5 h-5 text-oki-teal"></i>
+                            <span class="font-medium text-white">5G Remediation</span>
+                        </div>
+                        <span class="text-xs text-gray-500">TikTok Live</span>
+                    </div>
+                    <div class="aspect-[9/16] bg-oki-gray flex items-center justify-center relative overflow-hidden">
+                        <blockquote class="tiktok-embed w-full h-full" cite="https://www.tiktok.com/@yourhandle/video/1234567891" data-video-id="1234567891">
+                            <section>Loading TikTok...</section>
+                        </blockquote>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm text-gray-400">Orgone devices placed on cell towers in Kelowna's 5G test bed zone.</p>
+                    </div>
+                </div>
+
+                <!-- TikTok Embed 3 -->
+                <div class="glass-panel rounded-2xl overflow-hidden border border-oki-cyan/10 scroll-reveal" style="transition-delay: 0.2s;'>
+                    <div class="p-4 border-b border-oki-cyan/10 flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <i data-lucide="cloud" class="w-5 h-5 text-oki-green"></i>
+                            <span class="font-medium text-white">Atmospheric Work</span>
+                        </div>
+                        <span class="text-xs text-gray-500">TikTok Live</span>
+                    </div>
+                    <div class="aspect-[9/16] bg-oki-gray flex items-center justify-center relative overflow-hidden">
+                        <blockquote class="tiktok-embed w-full h-full" cite="https://www.tiktok.com/@yourhandle/video/1234567892" data-video-id="1234567892">
+                            <section>Loading TikTok...</section>
+                        </blockquote>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm text-gray-400">Community-deployed chembusters showing atmospheric remediation results.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="https://tiktok.com/@yourhandle" target="_blank" class="inline-flex items-center space-x-2 text-oki-cyan hover:text-white transition">
+                    <span>View All Documentation</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-oki-gray/30 relative overflow-hidden">
+        <div class="absolute inset-0 grid-pattern opacity-30"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display font-bold text-4xl md:text-5xl text-white mb-4">Active Projects</h2>
+                <p class="text-gray-400 text-lg">From local restoration to global scaling</p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Project 1: Aquatic Restoration -->
+                <div class="glass-panel rounded-3xl p-8 md:p-12 border border-oki-cyan/10 scroll-reveal">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <div class="inline-flex items-center space-x-2 bg-oki-cyan/10 px-4 py-2 rounded-full mb-6">
+                                <i data-lucide="waves" class="w-5 h-5 text-oki-cyan"></i>
+                                <span class="text-oki-cyan font-medium">Aquatic Ecosystems</span>
+                            </div>
+                            <h3 class="font-display font-bold text-3xl text-white mb-4">Salmon Creek Restoration</h3>
+                            <p class="text-gray-400 mb-6 leading-relaxed">
+                                Seven creeks around Kelowna that were declared biologically dead now support 
+                                thriving salmon runs. Through strategic orgone placement and water remediation 
+                                devices, we've created corridors for wildlife return.
+                            </p>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-oki-green"></i>
+                                    <span>7 creeks restored with confirmed salmon return</span>
+                                </li>
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-oki-green"></i>
+                                    <span>Lake bottom cleaning program active</span>
+                                </li>
+                                <li class="flex items-center space-x-3 text-gray-300">
+                                    <i data-lucide="check-circle" class="w-5 h-5 text-oki-green"></i>
+                                    <span>Partnership with local First Nations</span>
+                                </li>
+                            </ul>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center"><i data-lucide="map-pin" class="w-4 h-4 mr-1"></i> Kelowna, BC</span>
+                                <span class="flex items-center"><i data-lucide="clock" class="w-4 h-4 mr-1"></i> 3 years active</span>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <div class="aspect-video rounded-2xl bg-gradient-to-br from-oki-cyan/20 to-oki-teal/20 flex items-center justify-center border border-oki-cyan/20">
+                                <div class="text-center p-8">
+                                    <i data-lucide="play-circle" class="w-16 h-16 text-oki-cyan mx-auto mb-4"></i>
+                                    <p class="text-gray-400">Creek Restoration Documentary</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
